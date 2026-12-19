@@ -1,49 +1,62 @@
-# Docker Storage and Volumes
+
+# Docker Storage: Volumes and Bind Mounts
 
 ## Objective
-Understand Docker storage concepts and learn how to persist and share data using volumes and bind mounts.
+
+Understand Docker persistent storage and how data can be shared between the host machine and containers.
 
 ## Environment
-- Ubuntu 24.04 on WSL 2
+
+- Ubuntu on WSL 2
 - Docker Engine
+- Ubuntu Docker image
 - Docker CLI
-- Ubuntu container image
 
-## Hands-on Exercises
+## 1. Docker Volumes
 
-1. Created and managed Docker named volumes.
-2. Mounted a named volume inside a container.
-3. Created files inside a mounted volume.
-4. Removed and recreated containers to test data persistence.
-5. Used bind mounts to share files between the host and container.
-6. Tested two-way file sharing between the host and container.
-7. Compared named volumes and bind mounts.
+### Hands-on Exercises
 
-## Important Commands
+- Created a named Docker volume.
+- Inspected volume configuration.
+- Mounted the volume inside an Ubuntu container.
+- Created files inside the mounted volume.
+- Removed the original container.
+- Created another container using the same volume.
+- Verified that previously stored data was available.
 
-```bash
-docker volume create my-volume
-docker volume ls
-docker volume inspect my-volume
-docker run -it --name storage-test -v my-volume:/data ubuntu
-docker volume rm my-volume
-```
+### Key Learnings
 
-Example bind mount:
+- Docker volume creation and inspection.
+- Volume mounting.
+- Data persistence.
+- Container-independent storage.
+- Reusing volumes across containers.
 
-```bash
-docker run -it --name bind-test -v /home/shaik/docker-data:/data ubuntu
-```
+## 2. Docker Bind Mounts
 
-## Key Learnings
+### Hands-on Exercises
 
-- Docker storage fundamentals.
-- Named volumes.
-- Bind mounts.
-- Container data persistence.
+- Created a directory on the Ubuntu host.
+- Mounted the host directory inside a Docker container.
+- Accessed host files from inside the container.
+- Created files inside the container.
+- Verified those files from the Ubuntu host.
+- Modified host files and checked the changes inside the running container.
+
+### Key Learnings
+
 - Host-to-container file sharing.
-- Difference between container storage and persistent storage.
+- Container-to-host file sharing.
+- Bind mount configuration.
+- Real-time synchronization of shared files.
+
+## Important Observations
+
+Docker containers are disposable, but application data does not have to be.
+
+Named volumes provide Docker-managed persistent storage, while bind mounts connect specific host directories to containers.
 
 ## Outcome
 
-Successfully practiced Docker volumes and bind mounts and understood how to preserve data independently of container lifecycle.
+Successfully implemented and verified Docker volumes and bind mounts through practical exercises.
+

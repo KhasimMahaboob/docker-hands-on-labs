@@ -1,41 +1,60 @@
+
 # Docker Fundamentals
 
 ## Objective
 Understand Docker installation, images, containers, and basic container lifecycle operations.
 
 ## Environment
-- Ubuntu on WSL 2
+- Ubuntu 24.04 on WSL 2
 - Docker Engine
-- Ubuntu Docker image
-- Hello World Docker image
+- Docker CLI
+- Docker Hub
 
 ## Hands-on Exercises
 
-1. Verified Docker installation using `hello-world`.
-2. Pulled the Ubuntu image from Docker Hub.
-3. Inspected available Docker images using `docker images`.
-4. Created and accessed an interactive Ubuntu container.
-5. Practised Linux commands inside the container:
-   - `whoami`
-   - `pwd`
-   - `ls`
-   - `cat /etc/os-release`
-6. Exited the interactive container.
-7. Inspected running containers using `docker ps`.
-8. Inspected all containers using `docker ps -a`.
+### 1. Docker Installation and Verification
+- Installed Docker Engine on Ubuntu using WSL 2.
+- Verified Docker installation using `docker run hello-world`.
+- Explored communication between Docker CLI and Docker daemon.
+
+### 2. Docker Images
+- Downloaded Ubuntu and Hello World images.
+- Inspected locally available images using `docker images`.
+- Explored Docker image tags.
+
+### 3. Container Fundamentals
+- Created interactive Ubuntu containers.
+- Executed Linux commands inside containers.
+- Practiced `docker run`, `docker exec`, `docker stop`, and `docker start`.
+- Inspected containers using `docker ps` and `docker ps -a`.
+
+### 4. Linux Commands Inside Containers
+Practiced:
+- `whoami`
+- `pwd`
+- `ls`
+- `cat /etc/os-release`
 
 ## Key Learnings
 
-- Difference between Docker images and containers.
-- Docker image downloading and local image management.
-- Interactive container execution.
-- Container lifecycle and exit status.
-- Basic Linux command execution inside containers.
+- Docker Engine and Docker daemon.
+- Docker images versus containers.
+- Container creation and execution.
+- Interactive container management.
+- Container lifecycle operations.
+- Linux command execution inside containers.
+- Docker image downloading and management.
 
 ## Verification
 
-Successfully executed the Hello World container and an interactive Ubuntu container.
+Successfully executed Hello World and Ubuntu containers and verified their lifecycle using Docker CLI commands.
 
 ## Important Observation
 
-The `ubuntu:latest` image reported Ubuntu 26.04.1 in this exercise. The `latest` tag can change over time, so specifying an explicit version is preferable for reproducible labs.
+Docker images act as templates, while containers are running instances created from those images.
+
+Containers can be stopped and restarted, and their writable-layer data behaves differently from persistent storage.
+
+## Outcome
+
+Established the foundation for working with Docker containers and Linux environments.
